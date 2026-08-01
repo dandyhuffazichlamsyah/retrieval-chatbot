@@ -98,24 +98,21 @@ form.addEventListener('submit', async (e) => {
     addTypingIndicator();
 
     try {
-        const response = await fetch(API_URL, {
+        // Gradio REST API format: POST /run/<api_name> with {data: [args...]}
+        const response = await fetch('https://dandyhi-api-hukum-bot.hf.space/run/ask', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ question: question, top_k: 1 })
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ data: [question] })
         });
 
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
-        const data = await response.json();
+        const result = await response.json();
+        // Gradio returns {data: [result_string]}
+        const data = JSON.parse(result.data[0]);
         
-        // Remove typing indicator
         removeTypingIndicator();
 
-        // Display bot response
         if (data.confident) {
             addMessage(data.answer, false, {
                 source: data.source,
