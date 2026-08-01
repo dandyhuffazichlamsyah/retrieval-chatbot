@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Tambah Q&A Baru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-form-group {
+            margin-bottom: 16px;
+        }
+        .admin-form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .admin-input {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        .admin-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        textarea.admin-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+        #status-msg {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.9rem;
+        }
+        .status-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .status-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- Background Animated Orbs (from main style) -->
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="chat-container" style="max-height: 95vh; height: auto;">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-info">
+                <div class="avatar">
+                    🔒
+                </div>
+                <div class="header-text">
+                    <h1>Sistem Admin Pengetahuan</h1>
+                    <p>Tambah Q&A Baru ke Database</p>
+                </div>
+            </div>
+            <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                </svg>
+                <svg class="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Form Area -->
+        <div class="chat-box" style="padding: 30px;">
+            <form id="admin-form">
+                <div class="admin-form-group">
+                    <label for="admin-token">Token Keamanan Admin (Secret Token)</label>
+                    <input type="password" id="admin-token" class="admin-input" required placeholder="Masukkan token rahasia...">
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="qa-question">Pertanyaan (Maks 300 karakter)</label>
+                    <input type="text" id="qa-question" class="admin-input" required maxlength="300" placeholder="Misal: Berapa maksimal denda jika terlambat bayar upah?">
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="qa-answer">Jawaban (Maks 2000 karakter)</label>
+                    <textarea id="qa-answer" class="admin-input" required maxlength="2000" placeholder="Tuliskan jawaban yang valid dan sesuai peraturan..."></textarea>
+                </div>
+
+                <div class="admin-form-group">
+                    <label for="qa-source">Sumber Referensi Hukum (Maks 100 karakter)</label>
+                    <input type="text" id="qa-source" class="admin-input" required maxlength="100" placeholder="Misal: PP Nomor 36 Tahun 2021">
+                </div>
+
+                <button type="submit" class="btn-primary" id="submit-btn">Tambah Pengetahuan Baru</button>
+                
+                <div id="status-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

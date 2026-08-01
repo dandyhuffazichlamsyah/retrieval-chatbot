@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant Hukum - Ketenagakerjaan & Bisnis</title>
+    <meta name="description" content="Chatbot Hukum Pintar (Tanpa LLM) untuk Ketenagakerjaan dan Perizinan Berusaha.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <main class="chat-container">
+        <header class="chat-header">
+            <div class="header-info">
+                <div class="avatar">
+                    <span class="avatar-icon">⚖️</span>
+                    <span class="status-dot"></span>
+                </div>
+                <div class="header-text">
+                    <h1>Legal Assistant</h1>
+                    <p>Siap menjawab pertanyaan UU Cipta Kerja, PKWT & Perizinan</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <section id="chat-box" class="chat-box">
+            <div class="message bot-message">
+                <div class="message-bubble">
+                    <p>Halo! Saya asisten hukum cerdas yang siap membantu Anda menjawab berbagai pertanyaan seputar <strong>Undang-Undang Cipta Kerja</strong>, <strong>Ketenagakerjaan (PKWT, PHK)</strong>, <strong>Pengupahan</strong>, dan <strong>Perizinan Berusaha</strong>.</p>
+                    <p>Silakan tanyakan sesuatu!</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="chat-input-area">
+            <form id="chat-form" class="input-form">
+                <input 
+                    type="text" 
+                    id="user-input" 
+                    placeholder="Tanyakan sesuatu, misal: 'Apa itu PKWT?'" 
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="send-btn" aria-label="Kirim Pesan">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                </button>
+            </form>
+            <div class="footer-note">
+                Ditenagai oleh AI Retrieval Ringan • Bukan Nasihat Hukum Final
+            </div>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
