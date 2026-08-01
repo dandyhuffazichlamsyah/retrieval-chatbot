@@ -1,3 +1,5 @@
+import { Client } from "@gradio/client";
+
 const form = document.getElementById('chat-form');
 const input = document.getElementById('user-input');
 const chatBox = document.getElementById('chat-box');
@@ -5,12 +7,11 @@ const themeToggle = document.getElementById('theme-toggle');
 const sunIcon = document.querySelector('.sun-icon');
 const moonIcon = document.querySelector('.moon-icon');
 
-const API_URL = 'https://dandyhi-api-hukum-bot.hf.space/ask';
+const HF_SPACE = "dandyhi/api-hukum-bot";
 
-// Theme Toggle Logic
+// ---- Theme Toggle ----
 function initTheme() {
     const savedTheme = localStorage.getItem('theme');
-    // Default to dark theme for premium feel if no preference
     if (savedTheme === 'light') {
         document.body.removeAttribute('data-theme');
         sunIcon.style.display = 'none';
@@ -36,13 +37,13 @@ themeToggle.addEventListener('click', () => {
     }
 });
 
-// Chat Logic
+// ---- Chat Helpers ----
 function addMessage(text, isUser = false, metadata = null) {
     const msgDiv = document.createElement('div');
     msgDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
-    
+
     let contentHtml = `<div class="message-bubble"><p>${text}</p>`;
-    
+
     if (metadata && metadata.source) {
         contentHtml += `
             <div style="margin-top: 8px;">
@@ -51,10 +52,9 @@ function addMessage(text, isUser = false, metadata = null) {
             </div>
         `;
     }
-    
+
     contentHtml += `</div>`;
     msgDiv.innerHTML = contentHtml;
-    
     chatBox.appendChild(msgDiv);
     scrollToBottom();
 }
@@ -76,41 +76,43 @@ function addTypingIndicator() {
 
 function removeTypingIndicator() {
     const indicator = document.getElementById('typing-indicator');
-    if (indicator) {
-        indicator.remove();
-    }
+    if (indicator) indicator.remove();
 }
 
 function scrollToBottom() {
     chatBox.scrollTop = chatBox.scrollHeight;
 }
 
+// ---- Gradio Client ----
+// Koneksi ke HF Space menggunakan @gradio/client (sama persis dengan RAG bot)
+let gradioClient = null;
+async function getClient() {
+    if (!gradioClient) {
+        gradioClient = await Client.connect(HF_SPACE);
+    }
+    return gradioClient;
+}
+
+// ---- Form Submit ----
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const question = input.value.trim();
     if (!question) return;
 
-    // Display user message
     addMessage(question, true);
     input.value = '';
-    
-    // Display typing indicator
     addTypingIndicator();
 
     try {
-        // Gradio REST API format: POST /run/<api_name> with {data: [args...]}
-        const response = await fetch('https://dandyhi-api-hukum-bot.hf.space/run/ask', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ data: [question] })
-        });
+        const client = await getClient();
 
-        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        // Panggil fungsi 'ask' di Gradio Space (api_name="ask")
+        const result = await client.predict("/ask", [question]);
 
-        const result = await response.json();
-        // Gradio returns {data: [result_string]}
-        const data = JSON.parse(result.data[0]);
-        
+        // Gradio mengembalikan {data: [result_string]}
+        const raw = result.data[0];
+        const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+
         removeTypingIndicator();
 
         if (data.confident) {
@@ -124,10 +126,13 @@ form.addEventListener('submit', async (e) => {
 
     } catch (error) {
         removeTypingIndicator();
-        addMessage("Maaf, terjadi kesalahan saat menghubungi server. Pastikan backend sudah berjalan.", false);
-        console.error('Error fetching from backend:', error);
+        console.error('Error:', error);
+        addMessage("Maaf, terjadi kesalahan: " + error.message, false);
     }
 });
 
-// Initialize
+// ---- Initialize ----
 initTheme();
+
+// Pre-connect ke Gradio saat halaman pertama kali dibuka (supaya chat pertama tidak lambat)
+getClient().catch(err => console.warn("Pre-connect gagal (akan dicoba ulang):", err));

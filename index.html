@@ -65,6 +65,13 @@
         </footer>
     </main>
 
-    <script src="app.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "@gradio/client": "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.js"
+      }
+    }
+    </script>
+    <script type="module" src="app.js"></script>
 </body>
 </html>
